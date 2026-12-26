@@ -115,7 +115,6 @@ def batch_rigid_transform(rot_mats, joints, parents, root_idx):
     return forward_kinematics(rot_mats, joints, parents, idx_levs, root_idx)
 
 
-@torch.jit.script
 def transform_mat(R, t):
     """Creates a batch of transformation matrices.
 
@@ -129,7 +128,6 @@ def transform_mat(R, t):
     return torch.cat([F.pad(R, [0, 0, 0, 1]), F.pad(t, [0, 0, 0, 1], value=1.0)], dim=2)
 
 
-@torch.jit.script
 def forward_kinematics(
     rot_mats,
     joints,
